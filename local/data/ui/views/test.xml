@@ -1,0 +1,85 @@
+<form version="1.1" theme="dark" script="script.js">
+  <label>Test</label>
+  <fieldset submitButton="false">
+    <input type="time" token="field2">
+      <label>Time Range</label>
+      <default>
+        <earliest>-24h@h</earliest>
+        <latest>now</latest>
+      </default>
+    </input>
+    <input type="dropdown" token="field3">
+      <label>Strategy</label>
+    </input>
+    <input type="text" token="field4">
+      <label>Search</label>
+    </input>
+    <input type="multiselect" token="field1">
+      <label>Drilldown Fields</label>
+      <choice value="1">field1</choice>
+      <choice value="2">field2</choice>
+      <choice value="3">field3</choice>
+    </input>
+  </fieldset>
+  <row>
+    <panel>
+      <event>
+        <search>
+          <query>| makeresults count=10</query>
+          <earliest>-24h@h</earliest>
+          <latest>now</latest>
+        </search>
+        <option name="list.drilldown">none</option>
+      </event>
+    </panel>
+    <panel>
+      <title>Details</title>
+      <event>
+        <search>
+          <query>| makeresults count=10</query>
+          <earliest>-24h@h</earliest>
+          <latest>now</latest>
+        </search>
+        <option name="list.drilldown">none</option>
+      </event>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>Generate Findings</title>
+      <html>
+      <a class="btn btn-primary btn-generate $generate_btn_status$">Generate $finding_count$ Finding(s)</a>
+      <div class="message"><span></span></div>
+    </html>
+      <table>
+        <search>
+          <done>
+            <set token="finding_count">$job.resultCount$</set>
+            <set token="generate_btn_status"></set>
+          </done>
+          <fail>
+            <set token="finding_count">0</set>
+            <set token="generate_btn_status">disabled</set>
+          </fail>
+          <error>
+            <set token="finding_count">0</set>
+            <set token="generate_btn_status">disabled</set>
+          </error>
+          <cancelled>
+            <set token="finding_count">0</set>
+            <set token="generate_btn_status">disabled</set>
+          </cancelled>
+          <query>| makeresults count=10
+| eval user=random()
+| eval pri="Lorem Ipsum Dolor"
+| table user pri</query>
+          <earliest>-24h@h</earliest>
+          <latest>now</latest>
+        </search>
+        <option name="drilldown">none</option>
+        <option name="refresh.display">progressbar</option>
+        <option name="rowNumbers">true</option>
+      </table>
+    </panel>
+  </row>
+</form>
